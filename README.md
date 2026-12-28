@@ -45,7 +45,10 @@ it again the same way.
    [provider guide](https://github.com/anolishq/anolis-provider-sdk-rust/blob/main/docs/writing-a-provider.md)
    covers each.
 5. Keep `config/conformance.yaml` runnable without hardware (a mock mode), so
-   the harness and CI can drive your provider anywhere.
+   the harness and CI can drive your provider anywhere. Point
+   `[deadline_probe]` in `config/conformance.toml` at a function of yours that
+   changes a signal. If you have none, remove it and list the test it skips in
+   `EXPECTED_SKIPS` in `scripts/conformance.py`.
 6. Check and test, with Rust 1.88 or later (the SDK's minimum):
 
    ```sh
