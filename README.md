@@ -10,7 +10,8 @@ What it gives you, all checked in CI:
 
 - A provider that passes the
   [anolis-protocol](https://github.com/anolishq/anolis-protocol) conformance
-  harness at level 2 with no skips.
+  harness at level 2. It skips only the tests of the optional capability
+  `will`, which the Rust SDK does not offer yet.
 - A statically linked binary for linux x86_64 and arm64 (musl), also run under
   the harness.
 - A release workflow that publishes what
@@ -44,7 +45,10 @@ it again the same way.
    [provider guide](https://github.com/anolishq/anolis-provider-sdk-rust/blob/main/docs/writing-a-provider.md)
    covers each.
 5. Keep `config/conformance.yaml` runnable without hardware (a mock mode), so
-   the harness and CI can drive your provider anywhere.
+   the harness and CI can drive your provider anywhere. Point
+   `[deadline_probe]` in `config/conformance.toml` at a function of yours that
+   changes a signal. If you have none, remove it and list the test it skips in
+   `EXPECTED_SKIPS` in `scripts/conformance.py`.
 6. Check and test, with Rust 1.88 or later (the SDK's minimum):
 
    ```sh
