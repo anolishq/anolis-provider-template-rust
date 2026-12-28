@@ -9,7 +9,8 @@ the build and release a provider needs.
 - `just check` (rustfmt, clippy with `-D warnings`) and `just test` (unit tests, then the conformance harness against
   the debug build). CI also builds the static musl binary on x86_64 and arm64 and runs the harness against it.
 - The required CI status check is the **`ok`** job; never merge red.
-- `scripts/conformance.py` requires the harness to pass with no skips beyond `EXPECTED_SKIPS`, which is empty.
+- `scripts/conformance.py` requires the harness to pass with no skips beyond `EXPECTED_SKIPS`: the
+  tests of capability `will`, which the Rust SDK does not offer.
 
 ## Rules
 

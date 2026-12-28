@@ -9,7 +9,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - A provider of simulated heaters on the Rust provider SDK, passing the
-  conformance harness at level 2 with no skips. CI also runs the harness
+  conformance harness at level 2, skipping only the tests of the optional
+  capability `will`, which the SDK does not offer yet. CI also runs the harness
   against the static release binary on x86_64 and arm64.
 - A release workflow publishing what `install.sh` and the Workbench read, plus
   the tagged source for the ADPP compatibility matrix.

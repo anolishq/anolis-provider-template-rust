@@ -10,7 +10,8 @@ What it gives you, all checked in CI:
 
 - A provider that passes the
   [anolis-protocol](https://github.com/anolishq/anolis-protocol) conformance
-  harness at level 2 with no skips.
+  harness at level 2. It skips only the tests of the optional capability
+  `will`, which the Rust SDK does not offer yet.
 - A statically linked binary for linux x86_64 and arm64 (musl), also run under
   the harness.
 - A release workflow that publishes what
